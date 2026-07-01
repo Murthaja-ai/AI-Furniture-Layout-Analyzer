@@ -1,0 +1,10 @@
+# Machine Learning
+ultralytics==8.3.0
+pycocotools
+opencv-python-headless
+pandas
+
+# Backend API
+fastapi
+uvicorn[standard]
+python-multipart
