@@ -1,0 +1,39 @@
+<div class="container">
+  <header>
+    <h1>🛋️ Residential Space & Furniture Analyzer</h1>
+    <p>Upload a room image to instantly detect and map furniture layouts.</p>
+  </header>
+
+  <main>
+    <div class="upload-section">
+      <input type="file" (change)="onFileSelected($event)" accept="image/*" id="fileInput" class="hidden-input">
+      <label for="fileInput" class="upload-btn">Choose Image</label>
+      
+      <button 
+        (click)="analyzeLayout()" 
+        [disabled]="!selectedFile || isLoading"
+        class="analyze-btn">
+        <span *ngIf="!isLoading">Analyze Layout</span>
+        <span *ngIf="isLoading">Processing AI...</span>
+      </button>
+    </div>
+
+    <div class="inventory-card" *ngIf="imagePreviewUrl">
+        <h2>📊 Space Inventory</h2>
+        
+        <!-- Show this BEFORE clicking Analyze -->
+        <div *ngIf="!results" class="waiting-text" style="color: #888; text-align: center; padding-top: 2rem;">
+          <p>Click "Analyze Layout" to detect and count furniture.</p>
+        </div>
+
+        <!-- Show this AFTER results arrive -->
+        <ul *ngIf="results?.inventory_count">
+          <li *ngFor="let item of results.inventory_count | keyvalue">
+            <span class="item-name">{{ $any(item.key) | titlecase }}</span>
+            <span class="item-count">{{ item.value }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>
