@@ -47,6 +47,62 @@ The goal of this project is to automate furniture detection and residential spac
 - Dining Table
 - TV
 
+
+## 🚀 Setup & Installation
+
+To run this project locally, you will need to start both the FastAPI backend and the Angular frontend.
+
+### Prerequisites
+- Python 3.9+
+- Node.js and npm
+- Angular CLI (`npm install -g @angular/cli`)
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/your-username/AI_Furniture_Analyzer.git
+cd AI_Furniture_Analyzer
+```
+
+### 2. Backend Setup (FastAPI)
+Open a terminal and navigate to the backend folder:
+```bash
+cd backend
+
+# Create and activate a virtual environment
+python -m venv venv
+
+# On Windows:
+.\venv\Scripts\activate
+# On Mac/Linux:
+source venv/bin/activate
+```
+
+### 3. Install dependencies 
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the backend server
+```bash
+python -m uvicorn main:app --reload
+```
+The backend API will be available at http://127.0.0.1:8000*
+
+
+### 5. Frontend Setup (Angular)
+ Open a **new, separate terminal** and navigate to the frontend folder:
+```bash
+cd frontend
+
+# Install Node modules
+npm install
+
+# Start the Angular development server
+ng serve --open
+```
+*The frontend application will automatically open in your browser at http://localhost:4200*
+
+
 ---
 
 ## Repository Structure

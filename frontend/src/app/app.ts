@@ -57,10 +57,18 @@ export class App {
       
       this.results = await response.json();
       console.log("🕵️ BACKEND DATA RECEIVED:", this.results);
-      this.drawBoundingBoxes();
+      
+      // 🛠️ THE FIX: Force Angular to update the HTML and create the Canvas immediately
+      this.cdr.detectChanges();
+      
+      // 🛠️ THE FIX: Wait 50 milliseconds to guarantee the canvas is ready, then draw
+      setTimeout(() => {
+        this.drawBoundingBoxes();
+      }, 50);
+
     } catch (error) {
-      console.error('Fetch Error:', error);
-      alert('Failed to connect to the backend.');
+      console.error('Fetch/Drawing Error:', error);
+      alert('An error occurred during analysis.');
     } finally {
       this.isLoading = false;
       this.cdr.detectChanges(); 

@@ -18,7 +18,14 @@
       </button>
     </div>
 
-    <div class="inventory-card" *ngIf="imagePreviewUrl">
+    <div class="results-container" *ngIf="imagePreviewUrl">
+        
+      <div class="image-wrapper">
+        <img *ngIf="!results" [src]="imagePreviewUrl" alt="Room Preview" class="preview-image">
+        <canvas *ngIf="results" #imageCanvas class="preview-canvas"></canvas>
+      </div>
+
+      <div class="inventory-card" *ngIf="results">
         <h2>📊 Space Inventory</h2>
         
         <!-- Show this BEFORE clicking Analyze -->
@@ -34,6 +41,7 @@
           </li>
         </ul>
       </div>
+
     </div>
   </main>
 </div>
