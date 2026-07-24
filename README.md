@@ -163,4 +163,5 @@ ng serve --open
 ## 👨‍💻 Author
 **Murthaja Afham**  
 *AI Developer | Machine Learning & Computer Vision | MSc Statistics*  
-[LinkedIn Profile](https://www.linkedin.com/in/murthaja-afham)
+[![GitHub](https://img.shields.io/badge/GitHub-Murthaja--ai-181717?style=for-the-badge&logo=github)](https://github.com/Murthaja-ai)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Murthaja%20Afham-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/murthaja-afham/)
